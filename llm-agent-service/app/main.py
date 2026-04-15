@@ -7,6 +7,7 @@ from app.api.routes import init_router, router
 from app.config import settings
 from app.services.llm_service import LLMService
 from app.services.openai_provider import OpenAIProvider
+from app.tools.weather_tool import get_weather_recommendation
 
 logging.basicConfig(
     level=logging.INFO,
@@ -23,14 +24,24 @@ async def startup() -> None:
         api_key=settings.openai_api_key,
         model=settings.llm_model,
     )
+
+    tools = [get_weather_recommendation]
+
     llm_service = LLMService(
         provider=provider,
         model=settings.llm_model,
         default_system_prompt=settings.default_system_prompt,
         max_context_messages=settings.max_context_messages,
+        tools=tools,
+        max_agent_iterations=settings.max_agent_iterations,
+        max_agent_retries=settings.max_agent_retries,
     )
     init_router(llm_service)
-    logger.info("LLM Agent Service started — model=%s", settings.llm_model)
+    logger.info(
+        "LLM Agent Service started — model=%s, tools=%s",
+        settings.llm_model,
+        [t.name for t in tools],
+    )
 
 
 app.include_router(router)

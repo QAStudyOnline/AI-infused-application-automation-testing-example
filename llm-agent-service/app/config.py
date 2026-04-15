@@ -16,6 +16,8 @@ class Settings(BaseSettings):
     openai_api_key: str = ""
     llm_model: str = "gpt-4o-mini"
     max_context_messages: int = 20
+    max_agent_iterations: int = 5
+    max_agent_retries: int = 2
     system_prompt_file: str = str(_PROMPT_FILE)
     host: str = "0.0.0.0"
     port: int = 8001
