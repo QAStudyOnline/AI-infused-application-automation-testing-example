@@ -4,31 +4,31 @@ overview: "Design and implement a two-microservice Python system: a Telegram Bot
 todos:
   - id: project-scaffold
     content: "Create project structure: directories, .gitignore, README.md, .env.example files, requirements.txt for both services"
-    status: pending
+    status: completed
   - id: llm-agent-config
     content: Implement llm-agent-service config (pydantic-settings) and Pydantic schemas (request/response models)
-    status: pending
+    status: completed
   - id: llm-agent-provider
     content: Implement BaseLLMProvider (abstract) and OpenAIProvider (concrete) with OpenAI SDK pointing at Lemonade
-    status: pending
+    status: completed
   - id: llm-agent-service
     content: Implement LLMService (conversation history management) and FastAPI routes (/chat, /clear, /health, /models)
-    status: pending
+    status: completed
   - id: llm-agent-main
     content: Implement llm-agent-service main.py entry point with FastAPI app and Dockerfile
-    status: pending
+    status: completed
   - id: tg-bot-config
     content: Implement telegram-bot-service config and LLMClient (httpx async client to agent service)
-    status: pending
+    status: completed
   - id: tg-bot-handlers
     content: Implement BaseHandler (abstract), CommandHandler (/start, /help, /model, /clear), MessageHandler (forwards to LLM)
-    status: pending
+    status: completed
   - id: tg-bot-main
     content: Implement telegram-bot-service main.py (aiogram bot startup, router registration) and Dockerfile
-    status: pending
+    status: completed
   - id: docker-compose
     content: Create docker-compose.yml wiring both services together with health checks and networking
-    status: pending
+    status: completed
 isProject: false
 ---
 
