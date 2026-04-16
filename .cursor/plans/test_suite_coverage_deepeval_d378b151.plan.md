@@ -4,34 +4,34 @@ overview: Add a full test suite to llm-agent-service with unit tests (mocked ext
 todos:
   - id: test-deps
     content: Create requirements-test.txt and pytest.ini with asyncio_mode, markers, and coverage config
-    status: pending
+    status: completed
   - id: test-fixtures
     content: Create tests/ directory structure and conftest.py with shared fixtures (mock geocoding, forecast, provider, app)
-    status: pending
+    status: completed
   - id: test-unit-weather
     content: Write tests/unit/test_weather_tool.py - 8 tests covering geocode, forecast, format, and full tool with mocked httpx
-    status: pending
+    status: completed
   - id: test-unit-service
     content: Write tests/unit/test_llm_service.py - 10 tests covering history, retry, rollback, tool dispatch with mocked provider
-    status: pending
+    status: completed
   - id: test-unit-provider
     content: Write tests/unit/test_openai_provider.py - 9 tests covering chat_completion, agent loop, tool calls with mocked ChatOpenAI
-    status: pending
+    status: completed
   - id: test-unit-routes
     content: Write tests/unit/test_routes.py - 7 tests covering all FastAPI endpoints with mocked LLMService
-    status: pending
+    status: completed
   - id: test-unit-schemas
     content: Write tests/unit/test_schemas.py - 4 tests for pydantic model validation
-    status: pending
+    status: completed
   - id: test-integration
     content: Write tests/integration/test_api_integration.py - 4 full-stack tests with FastAPI TestClient and mocked externals
-    status: pending
+    status: completed
   - id: test-deepeval
     content: Write tests/llm_eval/test_llm_quality.py - 4 deepeval GEval/AnswerRelevancy test cases for clothing recommendations
-    status: pending
+    status: completed
   - id: test-run-verify
     content: Run full test suite, verify all pass, confirm coverage report generation
-    status: pending
+    status: completed
 isProject: false
 ---
 
