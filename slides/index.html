@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Building AI Applications with AI</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/night.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css">
+  <style>
+    :root {
+      --r-heading-font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      --r-main-font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .reveal h1, .reveal h2, .reveal h3 { text-transform: none; }
+    .reveal h1 { font-size: 2.2em; }
+    .reveal h2 { font-size: 1.6em; }
+    .reveal h3 { font-size: 1.2em; }
+    .reveal pre { width: 100%; font-size: 0.48em; }
+    .reveal pre code { max-height: 520px; }
+    .reveal ul { font-size: 0.85em; }
+    .reveal .small { font-size: 0.65em; }
+    .reveal .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.2em;
+      margin-top: 0.8em;
+    }
+    .reveal .stat-box {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px;
+      padding: 1em;
+      text-align: center;
+    }
+    .reveal .stat-box .num {
+      font-size: 2em;
+      font-weight: bold;
+      color: #4fc3f7;
+    }
+    .reveal .stat-box .label {
+      font-size: 0.7em;
+      opacity: 0.8;
+    }
+    .reveal .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5em;
+      align-items: start;
+    }
+    .reveal .highlight-box {
+      background: rgba(79,195,247,0.1);
+      border-left: 4px solid #4fc3f7;
+      padding: 0.6em 1em;
+      border-radius: 0 8px 8px 0;
+      margin: 0.5em 0;
+      font-size: 0.8em;
+    }
+    .reveal .tag {
+      display: inline-block;
+      background: #4fc3f7;
+      color: #1a1a2e;
+      padding: 0.15em 0.5em;
+      border-radius: 4px;
+      font-size: 0.7em;
+      font-weight: bold;
+      margin: 0.1em;
+    }
+    .reveal .tag.green { background: #66bb6a; }
+    .reveal .tag.orange { background: #ffa726; }
+    .reveal .tag.purple { background: #ab47bc; color: #fff; }
+    .reveal a { color: #4fc3f7; }
+    .reveal .subtitle { color: #aaa; font-size: 0.7em; }
+    .reveal .branch-name {
+      font-family: monospace;
+      background: rgba(255,255,255,0.1);
+      padding: 0.1em 0.4em;
+      border-radius: 4px;
+      font-size: 0.85em;
+    }
+    .mermaid { font-size: 0.7em; }
+  </style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ============================================================ -->
+<!-- SECTION 1: TITLE -->
+<!-- ============================================================ -->
+<section>
+  <h1>Building AI Applications<br>with AI</h1>
+  <h3 class="subtitle">A Live Coding Journey</h3>
+  <p style="margin-top:1.5em;">
+    EPAM AI Conference &mdash; April 16, 2026
+  </p>
+  <p class="small">Yehor Maksymchuk</p>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 1.5: ABOUT ME -->
+<!-- ============================================================ -->
+<section>
+  <h2>About Me</h2>
+  <h3 style="color:#4fc3f7;">Yehor Maksymchuk</h3>
+  <p style="font-size:0.9em;">AI-Driven QA Architect &mdash; 10+ years in testing &amp; automation</p>
+  <ul>
+    <li>AI-assisted test automation &amp; agentic workflows</li>
+    <li>Validation of AI-generated code and test artifacts</li>
+    <li>Java, Python, TypeScript | Playwright, Spring Boot</li>
+    <li>OpenAI, LangChain, Cursor IDE, GitHub Copilot</li>
+  </ul>
+  <p style="margin-top:1em;">
+    <a href="https://github.com/YegorMaksymchuk" target="_blank">GitHub</a> &nbsp;|&nbsp;
+    <a href="https://www.linkedin.com/in/yegor-maksymchuk-271039240" target="_blank">LinkedIn</a>
+  </p>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 2: THE CHALLENGE -->
+<!-- ============================================================ -->
+<section>
+  <section>
+    <h2>The Challenge</h2>
+    <p>Build a production-grade AI application <strong>from scratch</strong> using AI-assisted coding</p>
+    <div class="stat-grid" style="margin-top:1.5em;">
+      <div class="stat-box">
+        <div class="num">2</div>
+        <div class="label">Python Microservices</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">1</div>
+        <div class="label">Java E2E Framework</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">~1 day</div>
+        <div class="label">Total Dev Time</div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>Target Architecture</h2>
+    <div class="mermaid">
+      flowchart LR
+        User["Telegram User"] -->|message| Bot["telegram-bot-service\n(aiogram)"]
+        Bot -->|"POST /api/v1/chat"| Agent["llm-agent-service\n(FastAPI + LangChain)"]
+        Agent -->|"OpenAI API"| LLM["Local LLM\n(Lemonade)"]
+        Agent -->|"HTTP"| Weather["Open-Meteo\nWeather API"]
+    </div>
+    <div style="margin-top:1em;">
+      <span class="tag">Python 3.12</span>
+      <span class="tag">FastAPI</span>
+      <span class="tag">aiogram</span>
+      <span class="tag">LangChain</span>
+      <span class="tag green">Docker</span>
+      <span class="tag orange">OpenAI SDK</span>
+    </div>
+  </section>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 3: STEP 1 - VIBE CODING -->
+<!-- ============================================================ -->
+<section>
+  <section>
+    <h2>Step 1: Vibe Coding</h2>
+    <p class="branch-name">intro &rarr; 01_start_vibe_coding</p>
+    <div class="highlight-box">
+      From a Cursor plan to a running microservice system in one prompt
+    </div>
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="num">30</div>
+        <div class="label">Files Created</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">712</div>
+        <div class="label">Lines of Code</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">2</div>
+        <div class="label">Services</div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>OOP: Strategy Pattern</h2>
+    <pre><code class="language-python">class BaseLLMProvider(ABC):
+    """Abstract base class for LLM providers."""
+
+    @abstractmethod
+    async def chat_completion(
+        self, messages: list[BaseMessage]
+    ) -> ChatResponse: ...
+
+    @abstractmethod
+    async def agent_completion(
+        self, messages: list[BaseMessage],
+        tools: list[BaseTool],
+        max_iterations: int = 5,
+    ) -> ChatResponse: ...
+
+    @abstractmethod
+    async def list_models(self) -> list[str]: ...
+
+    @abstractmethod
+    async def health_check(self) -> bool: ...</code></pre>
+    <p class="small">llm-agent-service/app/services/base_llm_provider.py</p>
+  </section>
+  <section>
+    <h2>Docker Compose</h2>
+    <pre><code class="language-yaml">services:
+  llm-agent-service:
+    build: ./llm-agent-service
+    ports: ["8001:8001"]
+    healthcheck:
+      test: ["CMD", "python", "-c",
+        "import urllib.request; urllib.request.urlopen(
+          'http://localhost:8001/api/v1/health')"]
+    restart: unless-stopped
+
+  telegram-bot-service:
+    build: ./telegram-bot-service
+    environment:
+      - LLM_AGENT_URL=http://llm-agent-service:8001
+    depends_on:
+      llm-agent-service:
+        condition: service_healthy</code></pre>
+  </section>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 4: STEP 2 - TOOL CALLING -->
+<!-- ============================================================ -->
+<section>
+  <section>
+    <h2>Step 2: Tool Calling</h2>
+    <p class="branch-name">02_extend_agent_with_tool_plan &rarr; 02_weather_tool_implementation</p>
+    <div class="highlight-box">
+      LangChain agent with real-time weather tool via Open-Meteo API
+    </div>
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="num">11</div>
+        <div class="label">Files Changed</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">499</div>
+        <div class="label">Lines Added</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">1</div>
+        <div class="label">New Tool</div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>Tool-Calling Flow</h2>
+    <div class="mermaid">
+      sequenceDiagram
+        participant U as User
+        participant A as Agent
+        participant L as LLM
+        participant T as WeatherTool
+        participant W as Open-Meteo
+
+        U->>A: "What to wear in Kyiv?"
+        A->>L: messages + tool schemas
+        L-->>A: tool_call(get_weather, "Kyiv")
+        A->>T: execute("Kyiv")
+        T->>W: geocode + forecast
+        W-->>T: 18C, clear, wind 12km/h
+        T-->>A: weather summary
+        A->>L: messages + tool result
+        L-->>A: "Light jacket, sunglasses..."
+        A-->>U: clothing recommendation
+    </div>
+  </section>
+  <section>
+    <h2>Weather Tool (LangChain)</h2>
+    <pre><code class="language-python">@tool("get_weather_recommendation", args_schema=WeatherInput)
+async def get_weather_recommendation(city: str) -> str:
+    """Get current weather conditions and today's forecast
+    for a given city name. Use this tool whenever the user
+    asks about weather, what to wear, or clothing
+    recommendations for a specific location."""
+    try:
+        location = await _geocode(city)
+        forecast = await _fetch_forecast(
+            location["latitude"], location["longitude"]
+        )
+        return _format_weather(location, forecast)
+    except ValueError:
+        raise
+    except Exception as exc:
+        return f"Failed to fetch weather for '{city}': {exc}"</code></pre>
+  </section>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 5: STEP 3 - TEST AUTOMATION -->
+<!-- ============================================================ -->
+<section>
+  <section>
+    <h2>Step 3: Test Automation</h2>
+    <p class="branch-name">03_automation_in_action &rarr; 03_automation_in_action_impl</p>
+    <div class="highlight-box">
+      Full test pyramid: unit, integration, LLM-as-judge evaluation
+    </div>
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="num">22</div>
+        <div class="label">Files Created</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">1,361</div>
+        <div class="label">Lines of Tests</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">46</div>
+        <div class="label">Test Cases</div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>Test Architecture</h2>
+    <div class="two-col">
+      <div>
+        <h3>Unit Tests (mocked)</h3>
+        <ul>
+          <li>test_weather_tool.py (8)</li>
+          <li>test_llm_service.py (10)</li>
+          <li>test_openai_provider.py (9)</li>
+          <li>test_routes.py (7)</li>
+          <li>test_schemas.py (4)</li>
+        </ul>
+        <h3>Integration Tests</h3>
+        <ul>
+          <li>test_api_integration.py (4)</li>
+        </ul>
+      </div>
+      <div>
+        <h3>LLM-as-Judge (DeepEval)</h3>
+        <ul>
+          <li>GEval: clothing quality</li>
+          <li>AnswerRelevancy metric</li>
+          <li>Requires OPENAI_API_KEY</li>
+        </ul>
+        <h3>Makefile Commands</h3>
+        <pre><code class="language-bash">make test-unit   # unit + integration
+make test-llm    # DeepEval only
+make test        # everything</code></pre>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 6: STEP 4 - API CONTRACT -->
+<!-- ============================================================ -->
+<section>
+  <section>
+    <h2>Step 4: API Contract</h2>
+    <p class="branch-name">04_external_integration_plan &rarr; 04_external_integration_impl</p>
+    <div class="highlight-box">
+      OpenAPI spec enrichment + Swagger UI ready for demo
+    </div>
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="num">8</div>
+        <div class="label">Files Changed</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">766</div>
+        <div class="label">Lines Added</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">450</div>
+        <div class="label">OpenAPI Spec Lines</div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>API Endpoints</h2>
+    <div class="two-col">
+      <div>
+        <h3>Chat</h3>
+        <pre><code class="language-bash">POST /api/v1/chat
+POST /api/v1/clear</code></pre>
+        <h3>System</h3>
+        <pre><code class="language-bash">GET /api/v1/health
+GET /api/v1/models</code></pre>
+      </div>
+      <div>
+        <h3>Swagger UI Features</h3>
+        <ul>
+          <li>Try-it-out pre-enabled</li>
+          <li>Request/response examples</li>
+          <li>Error schemas documented</li>
+          <li>Tag-based grouping</li>
+        </ul>
+        <pre><code class="language-bash">make openapi  # export spec
+make docs     # open Swagger UI</code></pre>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 7: STEP 5 - E2E BDD TESTING -->
+<!-- ============================================================ -->
+<section>
+  <section>
+    <h2>Step 5: E2E BDD Testing</h2>
+    <p class="branch-name">05_end_to_end_Java_tests</p>
+    <div class="highlight-box">
+      Java + Cucumber + Spring AI evaluators + Allure reporting
+    </div>
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="num">137</div>
+        <div class="label">Files Added</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">2,214</div>
+        <div class="label">Lines of Code</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">4</div>
+        <div class="label">Feature Files</div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>Cross-Language Testing</h2>
+    <div class="mermaid">
+      flowchart LR
+        Features["Cucumber\n.feature files"] --> Steps["Step\nDefinitions"]
+        Steps --> Client["LlmAgentApiClient\n(RestClient)"]
+        Steps --> Eval["Spring AI\nEvaluators"]
+        Client -->|"HTTP"| Agent["Python\nllm-agent-service"]
+        Eval -->|"ChatClient"| LLM["OpenAI / Lemonade"]
+        Steps --> Allure["Allure\nReport"]
+    </div>
+    <div style="margin-top:1em;">
+      <span class="tag purple">Java 21</span>
+      <span class="tag">Spring AI 1.0</span>
+      <span class="tag green">Cucumber 7</span>
+      <span class="tag orange">Allure 2.24</span>
+    </div>
+  </section>
+  <section>
+    <h2>BDD: Gherkin Features</h2>
+    <div class="two-col">
+      <div>
+        <pre><code class="language-gherkin">@smoke @system
+Feature: Service Health
+
+  Scenario: Health endpoint returns OK
+    When I check the service health
+    Then the status should be "ok"
+    And the LLM should be reachable
+
+  Scenario: List available models
+    When I request the list of models
+    Then the response should contain
+      at least 1 model</code></pre>
+      </div>
+      <div>
+        <pre><code class="language-gherkin">@weather @tool-calling
+Feature: Weather Tool Integration
+
+  Background:
+    Given the conversation history
+      is cleared for chat "weather-e2e"
+
+  Scenario: Weather recommendation
+    When I send message
+      "What should I wear in Kyiv?"
+      to chat "weather-e2e"
+    Then I should receive a non-empty
+      response
+    And the response should mention
+      weather-related clothing</code></pre>
+      </div>
+    </div>
+    <pre><code class="language-bash">make test-e2e-openai   # OpenAI evaluator
+make test-e2e-local    # local Lemonade LLM
+make allure-report     # generate HTML report</code></pre>
+  </section>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 8: CLOSING -->
+<!-- ============================================================ -->
+<section>
+  <section>
+    <h2>The Full Picture</h2>
+    <table style="font-size:0.65em; margin:0 auto;">
+      <thead>
+        <tr><th>Step</th><th>What</th><th>Files</th><th>Lines</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1. Vibe Coding</td><td>2 microservices + Docker</td><td>30</td><td>+712</td></tr>
+        <tr><td>2. Tool Calling</td><td>Weather tool + LangChain agent</td><td>11</td><td>+499</td></tr>
+        <tr><td>3. Test Automation</td><td>46 tests + DeepEval + coverage</td><td>22</td><td>+1,361</td></tr>
+        <tr><td>4. API Contract</td><td>OpenAPI + Swagger UI</td><td>8</td><td>+766</td></tr>
+        <tr><td>5. E2E BDD</td><td>Java Cucumber + Allure</td><td>137</td><td>+2,214</td></tr>
+        <tr style="font-weight:bold; color:#4fc3f7;">
+          <td colspan="2">Total</td><td>208</td><td>+5,552</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  <section>
+    <h2>Key Takeaways</h2>
+    <ul>
+      <li><strong>Plan first, code second</strong> &mdash; Cursor Plan Mode structures thinking before implementation</li>
+      <li><strong>OOP principles matter</strong> &mdash; abstraction, strategy pattern, composition make AI-generated code maintainable</li>
+      <li><strong>Test at every level</strong> &mdash; unit, integration, LLM-as-judge, E2E BDD</li>
+      <li><strong>Multi-language is fine</strong> &mdash; Python service tested by Java framework, bridged by OpenAPI</li>
+      <li><strong>AI accelerates, humans validate</strong> &mdash; ~5,500 lines in one day, but every step was reviewed</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Thank You!</h2>
+    <p style="font-size:1.2em; margin-top:1em;">Yehor Maksymchuk</p>
+    <p>
+      <a href="https://github.com/YegorMaksymchuk" target="_blank">github.com/YegorMaksymchuk</a><br>
+      <a href="https://www.linkedin.com/in/yegor-maksymchuk-271039240" target="_blank">linkedin.com/in/yegor-maksymchuk</a>
+    </p>
+    <p style="margin-top:1.5em; font-size:0.7em; color:#aaa;">
+      Built with Cursor IDE + Claude &mdash; EPAM AI Conference 2026
+    </p>
+  </section>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: 'dark',
+    securityLevel: 'loose',
+    flowchart: { useMaxWidth: true, htmlLabels: true },
+    sequence: { useMaxWidth: true }
+  });
+
+  async function renderMermaid() {
+    const elements = document.querySelectorAll('.mermaid');
+    for (let i = 0; i < elements.length; i++) {
+      const el = elements[i];
+      const graphDef = el.textContent.trim();
+      const id = `mermaid-${i}`;
+      try {
+        const { svg } = await mermaid.render(id, graphDef);
+        el.innerHTML = svg;
+      } catch (e) {
+        console.error('Mermaid render error:', e);
+      }
+    }
+  }
+
+  Reveal.initialize({
+    hash: true,
+    slideNumber: true,
+    transition: 'slide',
+    plugins: [RevealHighlight, RevealNotes],
+    width: 1280,
+    height: 720
+  }).then(() => renderMermaid());
+</script>
+</body>
+</html>
