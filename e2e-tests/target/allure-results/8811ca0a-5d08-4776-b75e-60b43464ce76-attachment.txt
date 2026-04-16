@@ -1,1 +1,0 @@
-ChatResponse[chatId=test-java-e2e, response=I'm sorry, but I can't provide information on that. Can I help you with something else, like weather or clothing recommendations?, model=gpt-4o-mini-2024-07-18, usage=UsageInfo[promptTokens=229, completionTokens=26, totalTokens=255]]

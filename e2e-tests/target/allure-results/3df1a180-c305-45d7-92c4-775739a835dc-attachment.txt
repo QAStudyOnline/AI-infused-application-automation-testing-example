@@ -1,9 +1,0 @@
-ChatResponse[chatId=weather-e2e, response=For your trip to London today, you should consider wearing the following:
-
-- **Top**: A long-sleeve shirt or a light sweater, as the temperature is around 14°C but feels cooler at about 11°C.
-- **Outerwear**: A light jacket or a raincoat, since there's light drizzle expected and it can get a bit windy (around 15 km/h). 
-- **Bottoms**: Comfortable trousers or jeans, suitable for slightly cooler weather.
-- **Footwear**: Waterproof shoes or boots are recommended due to the potential for drizzle.
-- **Accessories**: An umbrella or a waterproof jacket could be handy.
-
-Overall, aim for layers since the temperature may reach a high of 15.5°C later in the day., model=gpt-4o-mini-2024-07-18, usage=UsageInfo[promptTokens=667, completionTokens=173, totalTokens=840]]

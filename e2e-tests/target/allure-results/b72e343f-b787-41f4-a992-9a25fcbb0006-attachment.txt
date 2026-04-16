@@ -1,2 +1,0 @@
-Pass: true
-Score: 1.0

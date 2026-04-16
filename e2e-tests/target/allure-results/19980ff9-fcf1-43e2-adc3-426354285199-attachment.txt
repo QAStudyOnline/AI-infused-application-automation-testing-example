@@ -1,1 +1,0 @@
-ChatResponse[chatId=test-java-e2e, response=Nice to meet you, Alice! How can I assist you today? If you have any questions about the weather or need clothing recommendations for a specific location, feel free to ask!, model=gpt-4o-mini-2024-07-18, usage=UsageInfo[promptTokens=227, completionTokens=37, totalTokens=264]]

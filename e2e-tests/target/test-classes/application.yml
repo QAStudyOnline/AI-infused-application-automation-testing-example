@@ -1,2 +1,0 @@
-llm-agent:
-  base-url: ${LLM_AGENT_URL:http://localhost:8001}

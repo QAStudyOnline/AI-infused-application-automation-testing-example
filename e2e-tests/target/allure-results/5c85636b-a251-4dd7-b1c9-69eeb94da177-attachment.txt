@@ -1,1 +1,0 @@
-ChatResponse[chatId=test-java-e2e, response=Got it! If you need any help or have questions, feel free to ask., model=gpt-4o-mini-2024-07-18, usage=UsageInfo[promptTokens=231, completionTokens=18, totalTokens=249]]

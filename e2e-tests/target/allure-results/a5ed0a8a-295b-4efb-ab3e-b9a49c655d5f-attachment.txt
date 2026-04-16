@@ -1,1 +1,0 @@
-ChatResponse[chatId=test-java-e2e, response=Hello! I'm just a computer program, so I don't have feelings, but I'm here and ready to help you. How can I assist you today?, model=gpt-4o-mini-2024-07-18, usage=UsageInfo[promptTokens=229, completionTokens=31, totalTokens=260]]

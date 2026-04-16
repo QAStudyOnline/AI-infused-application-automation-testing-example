@@ -3,8 +3,10 @@ spring:
     openai:
       base-url: ${LEMONADE_BASE_URL:http://localhost:8080/api/v1}
       api-key: ${LEMONADE_API_KEY:lm-local}
+      connect-timeout: ${AI_CONNECT_TIMEOUT:10s}
+      read-timeout: ${AI_READ_TIMEOUT:120s}
       chat:
         completions-path: /chat/completions
         options:
-          model: ${LOCAL_LLM_MODEL:llama-3.2-3b}
+          model: ${LOCAL_LLM_MODEL:Llama-3.2-3B-Instruct-GGUF}
           temperature: 0.0

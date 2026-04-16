@@ -1,1 +1,0 @@
-HealthResponse[status=ok, llmReachable=true]
