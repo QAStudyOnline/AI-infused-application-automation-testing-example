@@ -4,25 +4,25 @@ overview: Enrich the FastAPI OpenAPI metadata, add endpoint descriptions and err
 todos:
   - id: enrich-metadata
     content: Add description, tags, and openapi_tags to FastAPI app in main.py
-    status: pending
+    status: completed
   - id: enrich-routes
     content: Add tags, summaries, descriptions, and error responses to all route decorators
-    status: pending
+    status: completed
   - id: enrich-schemas
     content: Add ErrorResponse model and json_schema_extra examples to all schemas
-    status: pending
+    status: completed
   - id: export-script
     content: Create export_openapi.py script and add make openapi target
-    status: pending
+    status: completed
   - id: swagger-demo
     content: Configure Swagger UI for demo presentation (custom docs_url, try-it-out enabled, expanded operations)
-    status: pending
+    status: completed
   - id: makefile-docs
     content: Add make docs target to open Swagger UI in browser for demo
-    status: pending
+    status: completed
   - id: verify-spec
     content: Run make openapi, make docs, verify spec and Swagger UI work
-    status: pending
+    status: completed
 isProject: false
 ---
 

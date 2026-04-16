@@ -7,6 +7,7 @@ from app.api.schemas import (
     ChatResponse,
     ClearRequest,
     ClearResponse,
+    ErrorResponse,
     HealthResponse,
     ModelsResponse,
 )
@@ -30,7 +31,22 @@ def _get_service() -> LLMService:
     return _llm_service
 
 
-@router.post("/chat", response_model=ChatResponse)
+@router.post(
+    "/chat",
+    response_model=ChatResponse,
+    tags=["Chat"],
+    summary="Send a message to the AI agent",
+    description=(
+        "Send a user message and receive an AI-generated response. "
+        "The agent may use tools (e.g. weather lookup) to provide "
+        "real-time data in its answer. Conversation history is maintained "
+        "per chat_id."
+    ),
+    responses={
+        502: {"description": "LLM provider request failed", "model": ErrorResponse},
+        503: {"description": "Service not initialized", "model": ErrorResponse},
+    },
+)
 async def chat(request: ChatRequest) -> ChatResponse:
     service = _get_service()
     try:
@@ -40,14 +56,35 @@ async def chat(request: ChatRequest) -> ChatResponse:
         raise HTTPException(status_code=502, detail=f"LLM request failed: {exc}")
 
 
-@router.post("/clear", response_model=ClearResponse)
+@router.post(
+    "/clear",
+    response_model=ClearResponse,
+    tags=["Chat"],
+    summary="Clear conversation history",
+    description="Delete all stored messages for the given chat_id.",
+    responses={
+        503: {"description": "Service not initialized", "model": ErrorResponse},
+    },
+)
 async def clear(request: ClearRequest) -> ClearResponse:
     service = _get_service()
     cleared = service.clear_history(request.chat_id)
     return ClearResponse(chat_id=request.chat_id, cleared=cleared)
 
 
-@router.get("/health", response_model=HealthResponse)
+@router.get(
+    "/health",
+    response_model=HealthResponse,
+    tags=["System"],
+    summary="Health check",
+    description=(
+        "Check service health and LLM provider reachability. "
+        "Returns 'ok' if the LLM is reachable, 'degraded' otherwise."
+    ),
+    responses={
+        503: {"description": "Service not initialized", "model": ErrorResponse},
+    },
+)
 async def health() -> HealthResponse:
     service = _get_service()
     reachable = await service.health_check()
@@ -55,7 +92,16 @@ async def health() -> HealthResponse:
     return HealthResponse(status=status, llm_reachable=reachable)
 
 
-@router.get("/models", response_model=ModelsResponse)
+@router.get(
+    "/models",
+    response_model=ModelsResponse,
+    tags=["System"],
+    summary="List available models",
+    description="Return the list of LLM models configured in the service.",
+    responses={
+        503: {"description": "Service not initialized", "model": ErrorResponse},
+    },
+)
 async def models() -> ModelsResponse:
     service = _get_service()
     model_list = await service.list_models()

@@ -1,4 +1,4 @@
-.PHONY: help up down restart test test-unit test-llm test-deps
+.PHONY: help up down restart test test-unit test-llm test-deps openapi docs
 
 SERVICE_DIR := llm-agent-service
 
@@ -24,3 +24,9 @@ test-unit: ## Run unit + integration tests with coverage (no API key needed)
 
 test-llm: ## Run DeepEval LLM-as-judge tests only (requires OPENAI_API_KEY)
 	cd $(SERVICE_DIR) && python -m pytest -m "llm_eval" -v
+
+openapi: ## Export OpenAPI spec to llm-agent-service/openapi.json
+	cd $(SERVICE_DIR) && python export_openapi.py
+
+docs: ## Open Swagger UI in browser (service must be running)
+	open http://localhost:8001/docs || xdg-open http://localhost:8001/docs

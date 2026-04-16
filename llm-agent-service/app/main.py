@@ -15,7 +15,29 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-app = FastAPI(title="LLM Agent Service", version="1.0.0")
+app = FastAPI(
+    title="LLM Agent Service",
+    version="1.0.0",
+    description=(
+        "AI agent service with tool-calling capabilities. "
+        "Provides chat completion with conversation history, "
+        "weather-based clothing recommendations via Open-Meteo integration, "
+        "and model management endpoints."
+    ),
+    docs_url="/docs",
+    redoc_url="/redoc",
+    openapi_tags=[
+        {"name": "Chat", "description": "Conversation and chat history operations"},
+        {"name": "System", "description": "Health checks and model information"},
+    ],
+    swagger_ui_parameters={
+        "tryItOutEnabled": True,
+        "docExpansion": "list",
+        "defaultModelsExpandDepth": 2,
+        "filter": True,
+        "persistAuthorization": True,
+    },
+)
 
 
 @app.on_event("startup")
