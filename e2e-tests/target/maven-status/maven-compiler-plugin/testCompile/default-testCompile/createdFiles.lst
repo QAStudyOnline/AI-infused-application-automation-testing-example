@@ -1,0 +1,17 @@
+com/demo/e2e/runner/CucumberRunnerTest.class
+com/demo/e2e/client/dto/UsageInfo.class
+com/demo/e2e/client/dto/ClearResponse.class
+com/demo/e2e/client/dto/ChatResponse.class
+com/demo/e2e/config/TestConfig.class
+com/demo/e2e/steps/EvaluationSteps.class
+com/demo/e2e/steps/HealthSteps.class
+com/demo/e2e/client/dto/ClearRequest.class
+com/demo/e2e/client/LlmAgentApiClient.class
+com/demo/e2e/client/dto/ChatRequest.class
+com/demo/e2e/steps/ChatSteps.class
+com/demo/e2e/client/dto/HealthResponse.class
+com/demo/e2e/hooks/ScenarioHooks.class
+com/demo/e2e/config/TestApplicationConfig.class
+com/demo/e2e/config/ScenarioContext.class
+com/demo/e2e/client/dto/ErrorResponse.class
+com/demo/e2e/client/dto/ModelsResponse.class

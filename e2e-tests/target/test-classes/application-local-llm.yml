@@ -1,0 +1,10 @@
+spring:
+  ai:
+    openai:
+      base-url: ${LEMONADE_BASE_URL:http://localhost:8080/api/v1}
+      api-key: ${LEMONADE_API_KEY:lm-local}
+      chat:
+        completions-path: /chat/completions
+        options:
+          model: ${LOCAL_LLM_MODEL:llama-3.2-3b}
+          temperature: 0.0

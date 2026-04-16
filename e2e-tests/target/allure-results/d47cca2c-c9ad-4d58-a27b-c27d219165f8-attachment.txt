@@ -1,0 +1,1 @@
+ChatResponse[chatId=eval-general, response=Of course! How can I assist you today?, model=gpt-4o-mini-2024-07-18, usage=UsageInfo[promptTokens=231, completionTokens=11, totalTokens=242]]

@@ -1,0 +1,1 @@
+com.demo.e2e.client.dto.ChatRequest@670132b9

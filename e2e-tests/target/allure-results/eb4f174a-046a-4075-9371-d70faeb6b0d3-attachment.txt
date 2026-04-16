@@ -1,0 +1,9 @@
+ChatResponse[chatId=weather-e2e, response=The current temperature in Berlin is 17.0°C (feels like 15.5°C), and the weather is partly cloudy with no precipitation expected. Given these conditions, it is not cold, but you might want to wear something light and comfortable.
+
+**Recommended attire:**
+- A light sweater or long-sleeve shirt for the evening when temperatures may cool down.
+- Comfortable pants or jeans.
+- A light jacket may be a good idea if you'll be out later in the evening.
+- Sunglasses if you're outside during the day, as the UV index is moderately high (5.3).
+
+Enjoy your time in Berlin!, model=gpt-4o-mini-2024-07-18, usage=UsageInfo[promptTokens=669, completionTokens=146, totalTokens=815]]

@@ -1,0 +1,17 @@
+/Users/yehormaksymchuk/sources/Epam/Demo_16_04_2026_AI_Conf/e2e-tests/src/test/java/com/demo/e2e/client/LlmAgentApiClient.java
+/Users/yehormaksymchuk/sources/Epam/Demo_16_04_2026_AI_Conf/e2e-tests/src/test/java/com/demo/e2e/client/dto/ChatRequest.java
+/Users/yehormaksymchuk/sources/Epam/Demo_16_04_2026_AI_Conf/e2e-tests/src/test/java/com/demo/e2e/client/dto/ChatResponse.java
+/Users/yehormaksymchuk/sources/Epam/Demo_16_04_2026_AI_Conf/e2e-tests/src/test/java/com/demo/e2e/client/dto/ClearRequest.java
+/Users/yehormaksymchuk/sources/Epam/Demo_16_04_2026_AI_Conf/e2e-tests/src/test/java/com/demo/e2e/client/dto/ClearResponse.java
+/Users/yehormaksymchuk/sources/Epam/Demo_16_04_2026_AI_Conf/e2e-tests/src/test/java/com/demo/e2e/client/dto/ErrorResponse.java
+/Users/yehormaksymchuk/sources/Epam/Demo_16_04_2026_AI_Conf/e2e-tests/src/test/java/com/demo/e2e/client/dto/HealthResponse.java
+/Users/yehormaksymchuk/sources/Epam/Demo_16_04_2026_AI_Conf/e2e-tests/src/test/java/com/demo/e2e/client/dto/ModelsResponse.java
+/Users/yehormaksymchuk/sources/Epam/Demo_16_04_2026_AI_Conf/e2e-tests/src/test/java/com/demo/e2e/client/dto/UsageInfo.java
+/Users/yehormaksymchuk/sources/Epam/Demo_16_04_2026_AI_Conf/e2e-tests/src/test/java/com/demo/e2e/config/ScenarioContext.java
+/Users/yehormaksymchuk/sources/Epam/Demo_16_04_2026_AI_Conf/e2e-tests/src/test/java/com/demo/e2e/config/TestApplicationConfig.java
+/Users/yehormaksymchuk/sources/Epam/Demo_16_04_2026_AI_Conf/e2e-tests/src/test/java/com/demo/e2e/config/TestConfig.java
+/Users/yehormaksymchuk/sources/Epam/Demo_16_04_2026_AI_Conf/e2e-tests/src/test/java/com/demo/e2e/hooks/ScenarioHooks.java
+/Users/yehormaksymchuk/sources/Epam/Demo_16_04_2026_AI_Conf/e2e-tests/src/test/java/com/demo/e2e/runner/CucumberRunnerTest.java
+/Users/yehormaksymchuk/sources/Epam/Demo_16_04_2026_AI_Conf/e2e-tests/src/test/java/com/demo/e2e/steps/ChatSteps.java
+/Users/yehormaksymchuk/sources/Epam/Demo_16_04_2026_AI_Conf/e2e-tests/src/test/java/com/demo/e2e/steps/EvaluationSteps.java
+/Users/yehormaksymchuk/sources/Epam/Demo_16_04_2026_AI_Conf/e2e-tests/src/test/java/com/demo/e2e/steps/HealthSteps.java

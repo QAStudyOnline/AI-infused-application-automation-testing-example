@@ -1,0 +1,1 @@
+ChatResponse[chatId=test-java-e2e, response=Hello! I'm just a program, but I'm here and ready to assist you. How can I help you today?, model=gpt-4o-mini-2024-07-18, usage=UsageInfo[promptTokens=229, completionTokens=24, totalTokens=253]]
